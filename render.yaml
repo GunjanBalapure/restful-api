@@ -1,0 +1,9 @@
+services:
+  - type: web
+    name: restful-api
+    runtime: node
+    buildCommand: npm install
+    startCommand: npm start
+    envVars:
+      - key: MONGO_URI
+        sync: false
