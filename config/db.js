@@ -1,13 +1,18 @@
 const mongoose = require('mongoose');
+const { validateEnv } = require('./env');
 
 /**
- * Connect to MongoDB using the MONGO_URI environment variable.
+ * Connect to MongoDB using the validated MONGO_URI environment variable.
  */
-const connectDB = async () => {
-  const mongoUri = process.env.MONGO_URI;
+const connectDB = async (providedUri) => {
+  let mongoUri = providedUri;
   if (!mongoUri) {
-    console.error('MONGO_URI environment variable is not defined');
-    process.exit(1);
+    try {
+      ({ mongoUri } = validateEnv());
+    } catch (error) {
+      console.error(error.message);
+      process.exit(1);
+    }
   }
 
   try {
